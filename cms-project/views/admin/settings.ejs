@@ -1,0 +1,76 @@
+<div id="admin-content">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h1 class="admin-heading"><i class="fa fa-cog"></i> Settings</h1>
+      </div>
+      <div class="col-md-6 mx-auto">
+        <div class="card">
+          <h5 class="card-header">Settings</h5>
+          <div class="card-body">
+            <form
+              action="/admin/save-setting"
+              method="POST"
+              enctype="multipart/form-data"
+            >
+              <div class="mb-3">
+                <label for="website_title" class="form-label"
+                  >Website Title</label
+                >
+                <% if(!settings.websiteTitle || settings.websiteTitle.trim() ===
+                '') { %>
+                <input
+                  type="text"
+                  name="websiteTitle"
+                  class="form-control"
+                  autocomplete="off"
+                  required=""
+                />
+                <% }else{ %>
+                <input
+                  type="text"
+                  value="<%= settings.websiteTitle %>"
+                  name="websiteTitle"
+                  class="form-control"
+                  autocomplete="off"
+                  required=""
+                />
+                <% } %>
+              </div>
+              <div class="mb-3">
+                <label for="footer_description" class="form-label">Footer Description </label>
+                <% if(!settings.footerDescription ||
+                settings.footerDescription.trim() === '') { %>
+                <input
+                  type="text"
+                  name="footerDescription"
+                  class="form-control"
+                  autocomplete="off"
+                  required=""
+                />
+                <% }else{ %>
+                <input
+                  type="text"
+                  value="<%= settings.footerDescription %>"
+                  name="footerDescription"
+                  class="form-control"
+                  autocomplete="off"
+                  required=""
+                />
+                <% } %>
+              </div>
+
+              <input
+                type="submit"
+                name="submit"
+                class="btn btn-primary"
+                value="Save"
+                required=""
+              />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
